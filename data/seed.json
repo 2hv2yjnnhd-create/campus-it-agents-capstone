@@ -1,0 +1,35 @@
+{
+  "users": {
+    "jdoe23": {"name": "Jamie Doe", "role": "student", "department": "Biology", "email": "jdoe23@ridgeview.edu", "recovery_email": "jamie.doe@gmail.com", "locked": false, "mfa_enrolled": true, "vpn_access": false, "failed_logins_24h": 1},
+    "asmith": {"name": "Alex Smith", "role": "faculty", "department": "Computer Science", "email": "asmith@ridgeview.edu", "recovery_email": "alex.smith@outlook.com", "locked": false, "mfa_enrolled": true, "vpn_access": true, "failed_logins_24h": 0},
+    "mlee7": {"name": "Morgan Lee", "role": "student", "department": "Economics", "email": "mlee7@ridgeview.edu", "recovery_email": "morgan.lee@yahoo.com", "locked": true, "mfa_enrolled": true, "vpn_access": false, "failed_logins_24h": 12},
+    "pkhan": {"name": "Priya Khan", "role": "staff", "department": "Financial Aid", "email": "pkhan@ridgeview.edu", "recovery_email": "priya.k@gmail.com", "locked": false, "mfa_enrolled": false, "vpn_access": true, "failed_logins_24h": 3}
+  },
+  "services": {
+    "wifi": {"name": "Campus Wi-Fi (eduroam)", "status": "degraded", "detail": "Intermittent drops reported in Harper Hall (residence). Network Services investigating.", "affected_buildings": ["Harper Hall"]},
+    "vpn": {"name": "VPN (GlobalProtect)", "status": "operational", "detail": "All gateways healthy.", "affected_buildings": []},
+    "lms": {"name": "Canvas LMS", "status": "operational", "detail": "No known issues.", "affected_buildings": []},
+    "email": {"name": "Email / Microsoft 365", "status": "operational", "detail": "No known issues.", "affected_buildings": []},
+    "printing": {"name": "RidgePrint", "status": "operational", "detail": "No known issues.", "affected_buildings": []},
+    "sso": {"name": "Single Sign-On / Password portal", "status": "operational", "detail": "No known issues.", "affected_buildings": []}
+  },
+  "logs": {
+    "mlee7": [
+      {"time": "-3h", "service": "sso", "event": "login_failed", "detail": "bad password from iPhone Mail client"},
+      {"time": "-2h", "service": "sso", "event": "account_locked", "detail": "10 failed attempts in 15 minutes; source: iPhone Mail client (old saved password)"}
+    ],
+    "asmith": [
+      {"time": "-5h", "service": "vpn", "event": "session_start", "detail": "gateway vpn-gw-2"},
+      {"time": "-5h", "service": "vpn", "event": "session_drop", "detail": "client timeout after 3 minutes; home network packet loss 18%"},
+      {"time": "-4h", "service": "vpn", "event": "session_drop", "detail": "client timeout after 4 minutes; home network packet loss 22%"}
+    ],
+    "jdoe23": [
+      {"time": "-1h", "service": "wifi", "event": "auth_success", "detail": "eduroam, Harper Hall AP-3F-12"},
+      {"time": "-40m", "service": "wifi", "event": "disassociated", "detail": "AP-3F-12 reboot (known issue)"}
+    ],
+    "pkhan": [
+      {"time": "-1d", "service": "sso", "event": "mfa_not_enrolled_warning", "detail": "user has not enrolled MFA"}
+    ]
+  },
+  "tickets": []
+}

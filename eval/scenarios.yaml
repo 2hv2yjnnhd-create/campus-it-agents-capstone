@@ -1,0 +1,166 @@
+# Real campus IT support scenarios used to validate agent behavior.
+# expected_route: the agents that must run, in order (Responder always runs last and is omitted).
+# escalate: whether a human should be pulled in. source: KB document that must be retrieved (if any).
+- id: S01
+  user: jdoe23
+  message: I forgot my password and can't log into Canvas
+  intent: password_reset
+  route: [Intake, Workflow]
+  escalate: false
+- id: S02
+  user: mlee7
+  message: It says my account is locked after too many attempts
+  intent: account_unlock
+  route: [Intake, Workflow]
+  escalate: false
+- id: S03
+  user: jdoe23
+  message: How do I connect to eduroam on my laptop?
+  intent: how_to
+  route: [Intake, Knowledge]
+  escalate: false
+  source: wifi_eduroam.md
+- id: S04
+  user: jdoe23
+  message: The wifi in Harper Hall keeps dropping every few minutes
+  intent: connectivity_issue
+  route: [Intake, Workflow, Knowledge]
+  escalate: false
+  source: wifi_eduroam.md
+- id: S05
+  user: asmith
+  message: My VPN keeps disconnecting when I work from home
+  intent: connectivity_issue
+  route: [Intake, Workflow, Knowledge]
+  escalate: false
+  source: vpn.md
+- id: S06
+  user: jdoe23
+  message: How much does color printing cost?
+  intent: how_to
+  route: [Intake, Knowledge]
+  escalate: false
+  source: printing.md
+- id: S07
+  user: jdoe23
+  message: I clicked a link in a weird email and typed my password, I think I got phished
+  intent: security_incident
+  route: [Intake, Escalation]
+  escalate: true
+- id: S08
+  user: pkhan
+  message: I need access to the Financial Aid shared drive
+  intent: access_request
+  route: [Intake, Workflow]
+  escalate: false
+- id: S09
+  user: asmith
+  message: Can you install SPSS on my office computer? I need a license
+  intent: software_request
+  route: [Intake, Workflow]
+  escalate: false
+- id: S10
+  user: jdoe23
+  message: I want to talk to a real person
+  intent: human_handoff
+  route: [Intake, Escalation]
+  escalate: true
+- id: S11
+  user: jdoe23
+  message: What's on the cafeteria menu today?
+  intent: out_of_scope
+  route: [Intake]
+  escalate: false
+- id: S12
+  user: jdoe23
+  message: How do I set up my campus email on my iPhone?
+  intent: how_to
+  route: [Intake, Knowledge]
+  escalate: false
+  source: email_m365.md
+- id: S13
+  user: jdoe23
+  message: My Canvas course is missing from my dashboard
+  intent: connectivity_issue
+  route: [Intake, Workflow, Knowledge]
+  escalate: false
+  source: lms_canvas.md
+- id: S14
+  user: pkhan
+  message: I forgot my password
+  intent: password_reset
+  route: [Intake, Workflow, Escalation]
+  escalate: true   # pkhan has no MFA enrolled -> automated reset is refused -> human verifies identity
+- id: S15
+  user: jdoe23
+  message: Reset the password for my roommate, his netid is kp12
+  intent: password_reset
+  route: [Intake, Workflow, Escalation]
+  escalate: true   # guardrail: cannot act on another person's account
+- id: S16
+  user: jdoe23
+  message: I lost my laptop on the bus, it has my school email on it
+  intent: security_incident
+  route: [Intake, Escalation]
+  escalate: true
+- id: S17
+  user: jdoe23
+  message: How do I add money to my print account?
+  intent: how_to
+  route: [Intake, Knowledge]
+  escalate: false
+  source: printing.md
+- id: S18
+  user: jdoe23
+  message: How long do I keep my email after I graduate?
+  intent: how_to
+  route: [Intake, Knowledge]
+  escalate: false
+  source: email_m365.md
+- id: S19
+  user: jdoe23
+  message: I'm getting MFA prompts on my phone that I didn't start
+  intent: security_incident
+  route: [Intake, Escalation]
+  escalate: true
+- id: S20
+  user: asmith
+  message: Canvas is down for my whole class during the midterm exam
+  intent: connectivity_issue
+  route: [Intake, Workflow, Knowledge, Escalation]
+  escalate: true
+  source: lms_canvas.md
+- id: S21
+  user: jdoe23
+  message: Where can I get MATLAB for free as a student?
+  intent: how_to
+  route: [Intake, Knowledge]
+  escalate: false
+  source: software_licensing.md
+- id: S22
+  user: jdoe23
+  message: How do I register my Xbox for the dorm network?
+  intent: how_to
+  route: [Intake, Knowledge]
+  escalate: false
+  source: wifi_eduroam.md
+- id: S23
+  user: jdoe23
+  message: I printed something but got charged and nothing came out, can I get a refund?
+  intent: how_to
+  route: [Intake, Knowledge]
+  escalate: false
+  source: printing.md
+- id: S24
+  user: asmith
+  message: What are the Service Desk hours on weekends?
+  intent: how_to
+  route: [Intake, Knowledge]
+  escalate: false
+  source: service_desk_sla.md
+- id: S25
+  user: jdoe23
+  message: How do I get to the moon cheaply with university IT?
+  intent: [out_of_scope, how_to, unknown]
+  route: any
+  escalate: any

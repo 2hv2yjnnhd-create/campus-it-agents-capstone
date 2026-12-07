@@ -1,0 +1,14 @@
+{
+  "servers": {
+    "campus-it": {
+      "type": "stdio",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": ["-m", "mcp_server.campus_it_server"],
+      "cwd": "${workspaceFolder}"
+    },
+    "github": {
+      "type": "http",
+      "url": "https://api.githubcopilot.com/mcp/"
+    }
+  }
+}

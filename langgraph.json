@@ -1,0 +1,7 @@
+{
+  "dependencies": ["."],
+  "graphs": {
+    "campus_it_assistant": "./app/graph.py:build_graph"
+  },
+  "env": ".env"
+}
