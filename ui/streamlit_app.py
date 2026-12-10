@@ -90,7 +90,7 @@ for i, m in enumerate(st.session_state.messages):
         st.markdown(m["content"])
         if m["role"] != "assistant":
             continue
-        if m.get("sources"):
+        if m.get("sources") and "Sources:" not in m["content"]:
             st.caption("Sources: " + ", ".join(sorted({s.source for s in m["sources"]})))
         if show_trace and m.get("trace"):
             with st.expander(f"Agent activity · {m['latency_ms']:.0f} ms"):
