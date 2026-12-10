@@ -34,6 +34,28 @@ Steps:
 3. Open `.vscode/mcp.json` and click **Start** above each server (or run "MCP: List Servers").
 4. Open Copilot Chat, switch to **Agent** mode, click the tools icon and confirm both servers' tools are listed.
 
+### Codespaces
+The repo has a `.devcontainer/` config, so a new Codespace builds `.venv` and installs the requirements
+on creation. After it finishes, open `.vscode/mcp.json` and click **Start** on each server.
+
+### "MCP servers are disabled / blocked by a managed policy"
+Nothing in this repo can cause that: it is a personal-account repo with no organization or enterprise, so
+it has no Copilot policies. The block comes from **where your Copilot license comes from**:
+
+- **An organization or enterprise (school, employer) gave you Copilot Business/Enterprise** and its
+  "MCP servers in Copilot" policy is off, or its MCP allowlist doesn't include these servers. Your
+  personal VS Code settings can't override it. Check which org grants your seat at
+  <https://github.com/settings/copilot>. Fix: ask that org's admin to enable the policy, or sign in to
+  VS Code / the Codespace with a GitHub account that has an individual plan (Copilot Free, Pro, or
+  Pro through GitHub Education), which has no admin policies.
+- **A managed laptop** (school/work device) with a VS Code device policy (`chat.mcp.access` = `none`
+  or the `ChatMCP` policy). A browser Codespace avoids this; desktop VS Code on that laptop won't.
+
+To see which one it is, run **Developer: Policy Diagnostics** from the VS Code command palette.
+Docs: [MCP management](https://docs.github.com/en/copilot/concepts/mcp-management),
+[Configure MCP server access](https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-mcp-usage/configure-mcp-server-access),
+[VS Code: manage AI settings in enterprise environments](https://code.visualstudio.com/docs/enterprise/manage-ai-settings).
+
 For Jira instead of GitHub, add the Atlassian Rovo MCP server following
 [Atlassian's IDE setup guide](https://support.atlassian.com/atlassian-rovo-mcp-server/docs/setting-up-ides/).
 GitHub's own guide: [Set up the GitHub MCP server](https://docs.github.com/en/copilot/how-tos/provide-context/use-mcp-in-your-ide/set-up-the-github-mcp-server).
