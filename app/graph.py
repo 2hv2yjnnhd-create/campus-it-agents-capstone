@@ -89,9 +89,16 @@ def run(message: str, netid: str = "jdoe23", history: list[dict] | None = None) 
 
 
 if __name__ == "__main__":
-    import sys
-    msg = " ".join(sys.argv[1:]) or "I forgot my password"
-    result = run(msg)
+    import argparse
+    parser = argparse.ArgumentParser(description="Run one turn of the Campus IT Assistant.")
+    parser.add_argument("--as", dest="netid", default="jdoe23",
+                        help="demo user: jdoe23 (Jamie), mlee7 (Morgan), asmith (Alex), pkhan (Priya)")
+    parser.add_argument("message", nargs="*")
+    args = parser.parse_args()
+    msg = " ".join(args.message) or "I forgot my password"
+    result = run(msg, netid=args.netid)
     for step in result["trace"]:
         print(f"[{step.agent}] {step.note}")
+    for call in result["tool_calls"]:
+        print(f"  MCP {call.tool}({call.args}) -> {'ok' if call.ok else 'error'} [{call.ms} ms]")
     print("\n" + result["final_answer"])
